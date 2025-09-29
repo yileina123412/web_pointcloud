@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ROSBridge Minimal Test</title>
+  <script src="libs/roslib.min.js"></script>
+<style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    #status { font-size: 18px; color: green; }
+  </style>
+</head>
+<body>
+  <h1>ROSBridge Minimal Test</h1>
+  <div id="status">状态：未连接</div>
+
+  <script>
+    window.onload = function() {
+      var status = document.getElementById('status');
+      var ros = new ROSLIB.Ros({
+        url: 'ws://10.21.230.8:9090'
+      });
+
+      ros.on('connection', function() {
+        status.textContent = '状态：已连接';
+        console.log('Connected to websocket server.');
+      });
+
+      ros.on('error', function(error) {
+        status.textContent = '状态：连接错误 - ' + error;
+        console.error('Connection error:', error);
+      });
+
+      ros.on('close', function() {
+        status.textContent = '状态：连接关闭';
+        console.log('Connection closed');
+      });
+    }
+  </script>
+</body>
+</html>
